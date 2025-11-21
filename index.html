@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum to Classical Correspondence Principle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Quantum-to-Classical Correspondence Principle</h1>
+            <p>Explore how quantum systems transition to classical behavior as ℏ → 0</p>
+        </header>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="hbar-slider">
+                    Planck Constant (ℏ/ℏ₀): <span id="hbar-value">1.00</span>
+                </label>
+                <input type="range" id="hbar-slider" min="0.01" max="1.0" step="0.01" value="1.0">
+                <div class="scale-labels">
+                    <span>Classical</span>
+                    <span>Quantum</span>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label for="frequency-slider">
+                    Source Frequency (THz): <span id="frequency-value">1.00</span>
+                </label>
+                <input type="range" id="frequency-slider" min="0.1" max="5.0" step="0.1" value="1.0">
+            </div>
+            
+            <div class="button-group">
+                <button id="reset-btn">Reset Sources</button>
+                <button id="pause-btn">Pause</button>
+            </div>
+        </div>
+        
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="info-label">Coherence Length:</span>
+                <span id="coherence-length">0.00</span> nm
+            </div>
+            <div class="info-item">
+                <span class="info-label">Quantum Parameter:</span>
+                <span id="quantum-param">0.00</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Active Sources:</span>
+                <span id="source-count">0</span>
+            </div>
+        </div>
+        
+        <canvas id="canvas"></canvas>
+        
+        <div class="instructions">
+            <h3>Instructions:</h3>
+            <ul>
+                <li><strong>Click</strong> on the canvas to add dipole radiation sources</li>
+                <li><strong>Adjust ℏ</strong> to see quantum-to-classical transition</li>
+                <li><strong>High ℏ (quantum):</strong> Large coherence length, strong interference</li>
+                <li><strong>Low ℏ (classical):</strong> Small coherence length, wave-like behavior</li>
+                <li><strong>Frequency:</strong> Controls the wavelength of radiation</li>
+            </ul>
+        </div>
+        
+        <div class="physics-explanation">
+            <h3>Physics Background:</h3>
+            <p>
+                The <strong>correspondence principle</strong> states that quantum mechanics must reproduce classical physics 
+                in the limit where quantum effects become negligible (ℏ → 0 or large quantum numbers).
+            </p>
+            <p>
+                <strong>Coherence Length:</strong> λ_c = λ × (ℏ/ℏ₀), where λ is the wavelength. 
+                In the quantum regime (high ℏ), waves maintain phase coherence over large distances, 
+                producing clear interference patterns. As ℏ → 0 (classical limit), coherence length 
+                decreases, and radiation behaves more classically like independent wave packets.
+            </p>
+            <p>
+                <strong>Dipole Radiation:</strong> Each source radiates as an oscillating electric dipole, 
+                with intensity proportional to sin²(θ)/r², where θ is the angle from the dipole axis.
+            </p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
